@@ -1,0 +1,55 @@
+{
+  "como_usarlos": "CUANDO PONER UN EFECTO\n\nUn efecto puntua una intencion; no acompana. Si no sabes que subraya, sobra.\n\nReglas medidas sobre estos videos de 6 escenas x 10 s:\n\n  1. UNO O DOS POR ESCENA COMO MUCHO. Tres ya cansa y tapa la voz.\n  2. NUNCA encima de una palabra clave del guion. Van en los huecos: antes de\n     la frase, en la pausa del medio o despues del punto final.\n  3. VOLUMEN por debajo de la voz. Por defecto -12 dB; los golpes secos (boom,\n     slap) piden -14 o -16; los ambientes largos, -18.\n  4. LOS DE TRANSICION van en el CORTE, no dentro de la escena: 0.2-0.3 s antes\n     de que acabe el clip, para que el whoosh cruce el corte.\n  5. NO REPETIR el mismo efecto en dos escenas seguidas. Pierde el golpe.\n  6. EN PIEZAS SERIAS (ecologia, mensajes a ninos) usar solo transicion y\n     enfasis. Los memes rompen el tono.\n\nDONDE CAEN EN NUESTRA ESTRUCTURA DE 6 ESCENAS:\n\n  escena 1 (gancho)    -> un enfasis tras la pregunta, o nada\n  cortes 1-2, 2-3, ... -> transicion, siempre el mismo tipo en toda la pieza\n  escena de problema   -> remate o error, si hay ironia\n  escena de dato       -> enfasis en el numero o la palabra clave\n  escena de resultado  -> exito o reaccion\n  escena 6 (cierre)    -> nada durante la frase; el fundido cierra solo",
+  "categorias": {
+    "transicion": {
+      "cuando": "en el corte entre escenas",
+      "donde": "0.2-0.3 s antes del final del clip, para que cruce el corte",
+      "efectos": ["whoosh.mp3", "Whoosh(Transition).mp3", "Swipe Swoosh(Transition).mp3", "Fast Swish(Transition).mp3", "swish.mp3", "transition.mp3", "Bell Transition.mp3", "paper swipe.mp3", "glitch.mp3", "Tape Rewind.mp3"]
+    },
+    "remate": {
+      "cuando": "despues de una frase con ironia o gracia",
+      "donde": "justo al terminar la frase, en el silencio",
+      "efectos": ["vine boom.mp3", "Ba Dum Tss.mp3", "Wah Wah Wah.mp3", "sad violin.mp3", "Sad Piano.mp3", "Bruh.mp3", "awkward pause.mp3", "crickets.mp3", "Toinks #1.mp3"]
+    },
+    "enfasis": {
+      "cuando": "subrayar un dato, una palabra o un gesto",
+      "donde": "sobre la silaba tonica de la palabra clave, no antes",
+      "efectos": ["ding.mp3", "Ting.mp3", "pop.mp3", "Bloop.mp3", "click.mp3", "beep.mp3", "coin.mp3", "mario coin.mp3", "Sparkling.mp3", "Magic Wand.mp3"]
+    },
+    "aparicion": {
+      "cuando": "cuando entra en cuadro un objeto o un personaje",
+      "donde": "en el fotograma exacto en que aparece",
+      "efectos": ["pop 2.mp3", "Poink.mp3", "Cartoon Flying In.mp3", "Cartoon Spring.mp3", "bubble.mp3", "Balloon Pop.mp3", "Magical.mp3"]
+    },
+    "suspenso": {
+      "cuando": "antes de una revelacion o un dato fuerte",
+      "donde": "1-2 s antes del momento, dejando que resuelva en la frase",
+      "efectos": ["Suspense #1.mp3", "sudden-suspense.mp3", "riser.mp3", "Rising.mp3", "Drum Roll.mp3", "Heartbeat.mp3", "Clock Tick.mp3", "Dun Dun Dunnn.mp3"]
+    },
+    "reaccion": {
+      "cuando": "momento comico o celebracion",
+      "donde": "despues del remate, nunca encima",
+      "efectos": ["Audience Laughing.mp3", "Clapping.mp3", "Kids Cheering.mp3", "Celebration.mp3", "party horn.mp3", "Funny Laugh #1.mp3", "Baby Laughing.mp3"]
+    },
+    "error": {
+      "cuando": "algo mal hecho, lo que NO hay que hacer",
+      "donde": "sobre la imagen del error, no sobre la explicacion",
+      "efectos": ["windows error.mp3", "incorrect.mp3", "wrong.mp3", "Fail.mp3", "Denied.mp3", "nope.mp3", "Censored.mp3", "Windows Shutdown.mp3"]
+    },
+    "exito": {
+      "cuando": "el resultado bien hecho, el antes y despues",
+      "donde": "al revelar el resultado",
+      "efectos": ["TaDaa.mp3", "Correct Answer.mp3", "correct.mp3", "Unlocked.mp3", "Amazing.mp3", "Awesome.mp3", "Great.mp3", "Good.mp3"]
+    },
+    "interfaz": {
+      "cuando": "piezas de tecnologia, apps, mensajes",
+      "donde": "cuando se menciona escribir, recibir o publicar algo",
+      "efectos": ["apple notification.mp3", "Iphone Ding.mp3", "discord join.mp3", "twitch alert.mp3", "keyboard.mp3", "mouse click.mp3", "scanning.mp3", "Camera Capture.mp3", "cash register.mp3"]
+    },
+    "ambiente": {
+      "cuando": "reforzar lo que LTX ya genero, si quedo flojo",
+      "donde": "de fondo durante toda la escena, a -18 dB",
+      "efectos": ["Birds.mp3", "Wind.mp3", "Water Dripping.mp3", "Water Pouring.mp3", "Thunderstorm.mp3", "Creepy Wind.mp3", "crickets.mp3"]
+    }
+  }
+}

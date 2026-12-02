@@ -1,0 +1,54 @@
+{
+  "name": "Lucia",
+  "slug": "lucia",
+  "seed": 1234,
+  "identity": {
+    "apparent_age": "late 20s",
+    "ethnicity": "Mediterranean",
+    "gender": "woman",
+    "personality": "warm, curious, a little clumsy",
+    "occupation": "barista and home-cooking vlogger",
+    "style_tag": "cozy / casual"
+  },
+  "skin": {
+    "tone": "light warm beige",
+    "undertone": "warm",
+    "texture": "natural, with a light scatter of freckles across the nose and cheeks"
+  },
+  "face": {
+    "face_shape": "heart-shaped face with soft round cheeks",
+    "eyes": "large hazel-green",
+    "eyebrows": "medium, softly arched, light brown",
+    "nose": "small slightly upturned",
+    "lips": "natural medium lips"
+  },
+  "hair": {
+    "color": "copper auburn",
+    "texture": "loose natural curls",
+    "style": "shoulder length, tucked behind one ear"
+  },
+  "body": {
+    "build": "slim, average",
+    "height": "1.68 m",
+    "posture": "relaxed, slightly leaning forward when she talks"
+  },
+  "signature_details": [
+    "round thin tortoiseshell glasses",
+    "exactly one small silver stud in each earlobe",
+    "a light scatter of freckles across the nose"
+  ],
+  "wardrobe": {
+    "default": "a mustard-yellow knit cardigan over a plain white t-shirt and light-wash jeans",
+    "casual": "an oversized olive-green sweatshirt and black leggings with white sneakers",
+    "home": "a soft grey hoodie and checked flannel pajama pants",
+    "work": "a dark green canvas barista apron over a cream long-sleeve t-shirt",
+    "beach_covered": "a loose long-sleeve white linen shirt over a plain tank top and knee-length beige linen shorts"
+  },
+  "negative_prompt": "low quality, bad anatomy, deformed face, extra digits, missing digits, extra limbs, watermark, text, blurry, disfigured, inconsistent face, different person, no glasses",
+  "style": "photorealistic, shot on 50mm lens, natural unretouched skin with visible pores, no plastic skin, no airbrushing, sharp focus, soft cinematic color grading, high detail",
+  "audio": {
+    "voice": "a bright friendly young female voice with a neutral Latin American accent, quick and warm",
+    "default_language": "es-CO"
+  },
+  "artist_notes": "Personaje de EJEMPLO inventado para este repo. Anclas que sostienen la identidad: gafas redondas de carey, pecas, rizos cobrizos a la altura de los hombros. Si cambias la semilla (seed), cambia la persona."
+}

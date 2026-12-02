@@ -1,0 +1,30 @@
+# Secretos - NUNCA commitear
+.env
+.env.*
+.secrets/
+*.pem
+*.pfx
+credentials.json
+token.json
+
+# Entornos, ComfyUI y modelos (los instala setup/)
+.venv/
+ComfyUI/
+models/
+__pycache__/
+*.pyc
+
+# Intermedios
+.tmp/
+.codegraph/
+graphify-out/
+
+# Todo lo generado: solo se versionan las fichas y los guiones
+characters/*/*
+!characters/*/character.json
+stories/*/*
+!stories/*/story.json
+
+# Efectos de sonido: pon los tuyos, no se suben
+sfx/*
+!sfx/README.md

@@ -1,0 +1,6 @@
+# Entorno del pipeline (ligero). ComfyUI tiene su propio entorno con PyTorch.
+requests>=2.31
+Pillow>=10.0
+numpy>=1.26
+opencv-python>=4.8        # recortes de cara del Avatar Sheet y zoom de edicion
+faster-whisper>=1.0       # QA de audio: comprueba que el clip dice la frase del guion

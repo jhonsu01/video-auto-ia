@@ -1,0 +1,204 @@
+{
+  "title": "Café de la mañana",
+  "slug": "cafe-de-la-manana",
+  "character": "lucia",
+  "logline": "Lucía enseña su truco para un café de olla perfecto en un minuto",
+  "language": "es-CO",
+  "width": 576,
+  "height": 1024,
+  "fps": 24,
+  "duration_per_scene": 10,
+  "style": "cinematic, photorealistic, warm cozy vlog look, shallow depth of field",
+  "transition": "cut",
+  "props": {
+    "pot": "a small dented aluminum pot on a single gas burner",
+    "jar": "a glass jar of dark ground coffee with a wooden spoon inside",
+    "mug": "a chunky hand-made terracotta mug",
+    "panela": "a brown block of panela sugar on a small wooden board"
+  },
+  "scenes": [
+    {
+      "id": "01",
+      "title": "El gancho",
+      "location": "in a small sunny apartment kitchen in the morning, standing at the counter",
+      "wardrobe": "default",
+      "first_frame": "smiling at the camera with a terracotta mug held in both hands near her chin",
+      "first_frame_framing": "medium close-up at eye level, camera static on the counter, the kitchen window behind her",
+      "action": "lifts the mug toward the camera and talks to it with a playful smile",
+      "camera": "stays static in a medium close-up like a phone propped on the counter",
+      "lighting": "warm golden morning sunlight from a window on the left, soft fill from the white walls",
+      "atmosphere": "calm, cozy, steam rising from the mug",
+      "dialogue": {
+        "language": "es-CO",
+        "speaker": "she",
+        "line": "Este es el café que me salva las mañanas, y hoy te enseño a hacerlo en un minuto."
+      },
+      "sfx": "soft kitchen ambience, a spoon clinking against ceramic",
+      "music": "a light acoustic guitar loop",
+      "beats": [
+        "she lifts the mug toward the camera and smiles",
+        "she talks to the camera while holding the mug near her chin",
+        "she lowers the mug and nods"
+      ],
+      "props": [
+        "mug"
+      ],
+      "negative": "text on screen, subtitles, watermark",
+      "duration": 10,
+      "seed": null
+    },
+    {
+      "id": "02",
+      "title": "El agua",
+      "location": "in a small sunny apartment kitchen in the morning, standing at the counter",
+      "wardrobe": "default",
+      "first_frame": "standing beside the gas burner, looking down at the small pot of water on the flame",
+      "first_frame_framing": "medium shot from the side of the counter, the burner and pot clearly visible",
+      "action": "points at the pot of water as small bubbles start to rise, then looks back at the camera",
+      "camera": "stays static in a medium shot",
+      "lighting": "warm golden morning sunlight from a window on the left, soft fill from the white walls",
+      "atmosphere": "quiet morning, the first bubbles in the pot",
+      "dialogue": {
+        "language": "es-CO",
+        "speaker": "she",
+        "line": "Primero pones el agua al fuego, y justo cuando empieza a hervir, le bajas a la llama."
+      },
+      "sfx": "a gas burner hissing softly, water starting to simmer",
+      "music": "the acoustic guitar loop continues",
+      "beats": [
+        "she points at the pot as bubbles rise",
+        "she reaches to the knob and turns the flame lower",
+        "she looks back at the camera"
+      ],
+      "props": [
+        "pot"
+      ],
+      "negative": "text on screen, subtitles, watermark",
+      "duration": 10,
+      "seed": null
+    },
+    {
+      "id": "03",
+      "title": "La panela",
+      "location": "in a small sunny apartment kitchen in the morning, standing at the counter",
+      "wardrobe": "default",
+      "first_frame": "holding the block of panela over the pot with one hand",
+      "first_frame_framing": "medium close-up on her hands and face over the pot",
+      "action": "breaks off a piece of panela and drops it into the water, watching it dissolve",
+      "camera": "slowly pushes in toward the pot",
+      "lighting": "warm golden morning sunlight from a window on the left, soft fill from the white walls",
+      "atmosphere": "sweet steam rising",
+      "dialogue": {
+        "language": "es-CO",
+        "speaker": "she",
+        "line": "Ahora el secreto: un trozo de panela, que endulza sin quitarle el sabor al café."
+      },
+      "sfx": "a soft splash, water simmering",
+      "music": "the guitar loop adds a light shaker",
+      "beats": [
+        "she holds the panela block over the pot",
+        "she breaks a piece and drops it in",
+        "she watches it dissolve and smiles"
+      ],
+      "props": [
+        "pot",
+        "panela"
+      ],
+      "negative": "text on screen, subtitles, watermark",
+      "duration": 10,
+      "seed": null
+    },
+    {
+      "id": "04",
+      "title": "El café",
+      "location": "in a small sunny apartment kitchen in the morning, standing at the counter",
+      "wardrobe": "default",
+      "first_frame": "holding the wooden spoon full of ground coffee from the glass jar",
+      "first_frame_framing": "medium shot at eye level, the jar on the counter beside the pot",
+      "action": "adds two spoonfuls of ground coffee to the pot and stirs gently",
+      "camera": "stays static in a medium shot",
+      "lighting": "warm golden morning sunlight from a window on the left, soft fill from the white walls",
+      "atmosphere": "rich aroma, steam curling up",
+      "dialogue": {
+        "language": "es-CO",
+        "speaker": "she",
+        "line": "Dos cucharadas de café molido, revuelves despacio y apagas antes de que suba la espuma."
+      },
+      "sfx": "a wooden spoon stirring, a burner clicking off",
+      "music": "the guitar loop continues",
+      "beats": [
+        "she adds the first spoonful of coffee",
+        "she adds the second and stirs slowly",
+        "she turns off the burner"
+      ],
+      "props": [
+        "pot",
+        "jar"
+      ],
+      "negative": "text on screen, subtitles, watermark",
+      "duration": 10,
+      "seed": null
+    },
+    {
+      "id": "05",
+      "title": "El reposo",
+      "location": "in a small sunny apartment kitchen in the morning, standing at the counter",
+      "wardrobe": "default",
+      "first_frame": "leaning on the counter with her arms crossed, waiting beside the pot",
+      "first_frame_framing": "medium shot, the pot steaming in the foreground slightly out of focus",
+      "action": "taps her fingers on the counter while waiting, then lifts one finger to the camera",
+      "camera": "stays static with a gentle rack focus from the pot to her face",
+      "lighting": "warm golden morning sunlight from a window on the left, soft fill from the white walls",
+      "atmosphere": "patient, cozy",
+      "dialogue": {
+        "language": "es-CO",
+        "speaker": "she",
+        "line": "Lo dejas reposar dos minutos para que el polvo baje solito, sin colador ni nada más."
+      },
+      "sfx": "a clock ticking softly, kitchen ambience",
+      "music": "the guitar loop gets quieter",
+      "beats": [
+        "she waits with her arms crossed",
+        "she taps her fingers on the counter",
+        "she lifts one finger toward the camera"
+      ],
+      "props": [
+        "pot"
+      ],
+      "negative": "text on screen, subtitles, watermark",
+      "duration": 10,
+      "seed": null
+    },
+    {
+      "id": "06",
+      "title": "El cierre",
+      "location": "in a small sunny apartment kitchen in the morning, standing at the counter",
+      "wardrobe": "default",
+      "first_frame": "pouring the coffee from the pot into the terracotta mug",
+      "first_frame_framing": "medium close-up at eye level, the mug in the center of the frame",
+      "action": "pours the coffee into the mug, takes a sip and closes her eyes for a second, then smiles at the camera",
+      "camera": "stays static in a medium close-up",
+      "lighting": "warm golden morning sunlight from a window on the left, soft fill from the white walls",
+      "atmosphere": "satisfied, warm",
+      "dialogue": {
+        "language": "es-CO",
+        "speaker": "she",
+        "line": "Y listo, café de olla en un minuto. Cuéntame en los comentarios cómo lo preparas tú."
+      },
+      "sfx": "coffee pouring into a ceramic mug, a soft happy sigh",
+      "music": "the guitar loop resolves on a final chord",
+      "beats": [
+        "she pours the coffee into the mug",
+        "she takes a sip and closes her eyes",
+        "she smiles at the camera"
+      ],
+      "props": [
+        "pot",
+        "mug"
+      ],
+      "negative": "text on screen, subtitles, watermark",
+      "duration": 10,
+      "seed": null
+    }
+  ]
+}
