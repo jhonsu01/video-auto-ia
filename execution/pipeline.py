@@ -297,6 +297,22 @@ def cmd_finish(args: argparse.Namespace) -> int:
         print()
         SFX.apply_final(args.slug, source=fade, serio=args.serio)
 
+    # 5) Volumen estandar. LTX entrega el audio a unos -10 LUFS (medido: -9,8),
+    #    demasiado fuerte para redes; se lleva a -15,5 en dos pasadas. Los
+    #    originales quedan en final/_sin_normalizar/.
+    if not args.no_loudnorm:
+        import shutil
+        import flow_post as FP
+        raw = final.parent / "_sin_normalizar"
+        raw.mkdir(exist_ok=True)
+        print()
+        for f in sorted(final.parent.glob(f"{args.slug}_final*.mp4")):
+            if f.stem.endswith("_wm"):
+                continue
+            shutil.move(str(f), raw / f.name)
+            FP._loudnorm(raw / f.name, f)
+            print(f"  [ok] {f.name}: {FP._lufs(f)} LUFS")
+
     _hr("Entregables")
     for f in sorted(final.parent.glob("*.mp4")):
         print(f"  {f.name:<44} {f.stat().st_size / 2**20:>5.1f} MB")
@@ -422,6 +438,8 @@ def main() -> int:
     p.add_argument("--no-sfx", action="store_true")
     p.add_argument("--serio", action="store_true",
                    help="tono serio: solo transiciones, sin efectos de contenido")
+    p.add_argument("--no-loudnorm", action="store_true",
+                   help="no normalizar el volumen a -15,5 LUFS")
     p.set_defaults(func=cmd_finish)
 
     p = sub.add_parser("all", help="frames + clips + montaje final")

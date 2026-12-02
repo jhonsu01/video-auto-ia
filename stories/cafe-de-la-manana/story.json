@@ -31,7 +31,7 @@
       "dialogue": {
         "language": "es-CO",
         "speaker": "she",
-        "line": "Este es el café que me salva las mañanas, y hoy te enseño a hacerlo en un minuto."
+        "line": "Este es el café de olla que me salva todas las mañanas, y hoy te voy a enseñar a prepararlo en un minuto, paso a paso y sin cafetera."
       },
       "sfx": "soft kitchen ambience, a spoon clinking against ceramic",
       "music": "a light acoustic guitar loop",
@@ -61,7 +61,7 @@
       "dialogue": {
         "language": "es-CO",
         "speaker": "she",
-        "line": "Primero pones el agua al fuego, y justo cuando empieza a hervir, le bajas a la llama."
+        "line": "Primero pones el agua al fuego en una olla pequeña, y justo cuando empiezan a salir las burbujitas, le bajas la llama al mínimo."
       },
       "sfx": "a gas burner hissing softly, water starting to simmer",
       "music": "the acoustic guitar loop continues",
@@ -91,7 +91,7 @@
       "dialogue": {
         "language": "es-CO",
         "speaker": "she",
-        "line": "Ahora el secreto: un trozo de panela, que endulza sin quitarle el sabor al café."
+        "line": "Ahora viene el secreto de mi abuela: un trozo de panela, que endulza sin quitarle el sabor al café y le da ese toque de casa."
       },
       "sfx": "a soft splash, water simmering",
       "music": "the guitar loop adds a light shaker",
@@ -122,7 +122,7 @@
       "dialogue": {
         "language": "es-CO",
         "speaker": "she",
-        "line": "Dos cucharadas de café molido, revuelves despacio y apagas antes de que suba la espuma."
+        "line": "Luego echas dos cucharadas bien llenas de café molido, revuelves despacito y apagas el fuego justo antes de que suba la espuma."
       },
       "sfx": "a wooden spoon stirring, a burner clicking off",
       "music": "the guitar loop continues",
@@ -153,7 +153,7 @@
       "dialogue": {
         "language": "es-CO",
         "speaker": "she",
-        "line": "Lo dejas reposar dos minutos para que el polvo baje solito, sin colador ni nada más."
+        "line": "Lo dejas reposar un par de minutos, tapadito, para que el polvo se vaya al fondo solito, sin colador ni nada más."
       },
       "sfx": "a clock ticking softly, kitchen ambience",
       "music": "the guitar loop gets quieter",
@@ -183,7 +183,7 @@
       "dialogue": {
         "language": "es-CO",
         "speaker": "she",
-        "line": "Y listo, café de olla en un minuto. Cuéntame en los comentarios cómo lo preparas tú."
+        "line": "Y listo, así de fácil es el café de olla. Cuéntame en los comentarios cómo lo preparas tú en tu casa, que yo te leo."
       },
       "sfx": "a soft happy sigh, kitchen ambience",
       "music": "the guitar loop resolves on a final chord",

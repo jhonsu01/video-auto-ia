@@ -97,7 +97,8 @@ def finish(slug: str) -> int:
             bad.append(f"{c.name}: {r.stdout.strip()}")
     if bad:
         sys.exit("Clips con formato distinto a Flow (usar `flow_post.py trim`):\n  " + "\n  ".join(bad))
-    r = subprocess.run([sys.executable, str(ROOT / "execution" / "pipeline.py"), "finish", slug, "--no-sfx"])
+    r = subprocess.run([sys.executable, str(ROOT / "execution" / "pipeline.py"), "finish", slug, "--no-sfx",
+                        "--no-loudnorm"])  # la normalizacion la hace este script
     if r.returncode:
         sys.exit("pipeline.py finish fallo")
     final = ROOT / "stories" / slug / "final"
@@ -105,6 +106,8 @@ def finish(slug: str) -> int:
     raw.mkdir(exist_ok=True)
     problemas = 0
     for f in sorted(final.glob(f"{slug}_final*.mp4")):
+        if f.stem.endswith("_wm"):              # copias con marca de agua: ya salen de un final normalizado
+            continue
         shutil.move(str(f), raw / f.name)
         _loudnorm(raw / f.name, f)
         fr = _freezes(f)
