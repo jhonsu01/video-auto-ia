@@ -66,7 +66,9 @@ def cmd_check(args: argparse.Namespace) -> int:
         if path.exists():
             try:
                 graph = C.load_workflow(path)
-                problems = C.validate(graph)
+                # La imagen de LoadImage es un hueco: el pipeline sube y pone ahi el
+                # fotograma de cada escena al renderizar. Que falte la de ejemplo no importa.
+                problems = [p for p in C.validate(graph) if "(LoadImage): 'image'" not in p]
                 mark = "ok" if not problems else "AVISO"
                 print(f"  [{mark}] {name}: {len(graph)} nodos, {len(problems)} problemas")
                 for p in problems[:5]:

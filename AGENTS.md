@@ -1,82 +1,84 @@
-# Instrucciones para agentes de IA
+# Instructions for AI agents
 
-Este archivo es para el agente (Claude Code, Codex, Gemini CLI, Cursor, etc.) que trabaja en este
-repo. La guía para personas está en [`README.md`](README.md); léela si necesitas detalle.
-`CLAUDE.md` es una copia idéntica de este archivo.
+This file is for the agent (Claude Code, Codex, Gemini CLI, Cursor, etc.) working in this repo.
+`CLAUDE.md` is an identical copy. The human guide is [`README.md`](README.md), translated into
+9 languages (`README.<lang>.md`).
 
-## Qué es este repo
+**Always reply to the user in their language.** If they write in Spanish, answer in Spanish and point
+them to `README.es.md`; Portuguese → `README.pt.md`; French → `README.fr.md`; German → `README.de.md`;
+Russian → `README.ru.md`; Chinese → `README.zh-CN.md`; Japanese → `README.ja.md`; Korean → `README.ko.md`.
+Code comments, `directives/` and script messages are in Spanish: translate what you relay.
 
-Pipeline para crear videos cortos (6 escenas × 10 s, 9:16) con un personaje consistente que habla,
-usando ComfyUI (Z-Image Turbo para imágenes, LTX-2.5 para video con audio) en la GPU del usuario.
-Punto de entrada: `execution/pipeline.py`.
+## What this repo is
 
-## Si el usuario pide "instala lo necesario" (o algo parecido)
+A pipeline for short videos (6 scenes × 10 s, 9:16) with a consistent character who speaks, using
+ComfyUI on the user's GPU (Z-Image Turbo for stills, LTX-2.5 for video with audio).
+Entry point: `execution/pipeline.py`. Program logic diagrams: README section 1.
 
-Sigue estos pasos en orden y **reporta el resultado de cada uno**. No inventes que algo funcionó:
-ejecuta y lee la salida.
+## When the user asks to "install what's needed" (or similar)
 
-1. **Detecta el sistema** (Windows → PowerShell; Linux/WSL/macOS → bash) y comprueba requisitos:
-   - GPU NVIDIA con ≥ 6 GB de VRAM (`nvidia-smi`). Si no hay, avisa: la parte de video no es
-     práctica sin ella; la de imagen sí funciona.
-   - **Espacio libre ≥ 70 GB** en el disco donde irá ComfyUI. Mídelo antes de descargar.
-     Si no hay espacio, pregunta al usuario en qué disco instalar (`-ComfyDir` / `COMFY_DIR`).
+Do these in order and **report the result of each one**. Never claim something worked without running
+it and reading the output.
+
+1. **Detect the OS** (Windows → PowerShell; Linux/WSL/macOS → bash) and check:
+   - NVIDIA GPU with ≥ 6 GB VRAM (`nvidia-smi`). If there is none, warn: the video part is not
+     practical without it; the image part still works.
+   - **≥ 70 GB free** on the disk where ComfyUI will go. Measure it before downloading. If there isn't
+     enough, ask the user which disk to use (`-ComfyDir` / `COMFY_DIR`).
    - git, Python 3.10–3.13, ffmpeg.
-2. **Pregunta al usuario si ya tiene ComfyUI instalado.** Si lo tiene, usa su carpeta
-   (`-ComfyDir`); no clones otro.
-3. **Token de Hugging Face para LTX-2.5.** Explica al usuario que debe:
-   aceptar la licencia en <https://huggingface.co/Lightricks/LTX-2.5>, crear un token de lectura en
-   <https://huggingface.co/settings/tokens> y ponerlo él mismo en la variable `HF_TOKEN` de su
-   terminal. **Nunca pidas que te pegue el token en el chat, nunca lo escribas en un archivo del repo
-   y nunca lo teclees tú.** Si el usuario prefiere, instala primero sin modelos de video
+2. **Ask whether they already have ComfyUI.** If so, use their folder (`-ComfyDir`); don't clone another.
+3. **Hugging Face token for LTX-2.5.** Explain that the user must accept the license at
+   <https://huggingface.co/Lightricks/LTX-2.5>, create a read token at
+   <https://huggingface.co/settings/tokens> and set it **themselves** in the `HF_TOKEN` variable of
+   their terminal. **Never ask them to paste the token into the chat, never write it into a repo file,
+   never type it yourself.** If they prefer, install without the video models first
    (`download_models.py --only image`).
-4. **Ejecuta el instalador:**
-   - Windows: `powershell -ExecutionPolicy Bypass -File setup\install.ps1 [-ComfyDir <ruta>]`
-   - Linux/WSL/macOS: `bash setup/install.sh` (`COMFY_DIR=<ruta>` para usar uno existente)
-   - Las descargas pesan ~61 GB y tardan: ejecútalo en segundo plano si tu entorno lo permite y
-     avisa del progreso. Es idempotente: si falla, corrige la causa y relánzalo.
-   - Código de salida 2 de `download_models.py` = faltan modelos restringidos (token/licencia).
-5. **Arranca ComfyUI** en otra terminal o en segundo plano (`setup\start_comfyui.ps1`, o
-   `cd ComfyUI; .venv/bin/python main.py --port 8188`) y espera a que responda en
-   `http://127.0.0.1:8188`.
-6. **Verifica:** `python execution/pipeline.py check` con el Python de `.venv`. Todo debe salir `[ok]`.
-7. **Prueba de humo barata:** `python execution/pipeline.py prompts cafe-de-la-manana` (sin GPU) y,
-   si el usuario acepta gastar ~6 min de GPU, `python execution/pipeline.py render cafe-de-la-manana --frames-only`.
-   Enséñale los fotogramas de `stories/cafe-de-la-manana/frames/`.
+4. **Run the installer:**
+   - Windows: `powershell -ExecutionPolicy Bypass -File setup\install.ps1 [-ComfyDir <path>]`
+   - Linux/WSL/macOS: `bash setup/install.sh` (`COMFY_DIR=<path>` to reuse an existing one)
+   - The downloads are ~61 GB: run it in the background if your environment allows and report
+     progress. It is idempotent: if it fails, fix the cause and run it again.
+   - Exit code 2 from `download_models.py` = gated models still missing (token/license).
+5. **Start ComfyUI** in another terminal or in the background (`setup\start_comfyui.ps1`, or
+   `cd ComfyUI; .venv/bin/python main.py --port 8188`) and wait until `http://127.0.0.1:8188` answers.
+6. **Check:** `python execution/pipeline.py check` with the `.venv` Python. Everything must be `[ok]`.
+7. **Cheap smoke test:** `python execution/pipeline.py prompts cafe-de-la-manana` (no GPU) and, if the
+   user agrees to spend ~6 min of GPU, `python execution/pipeline.py render cafe-de-la-manana --frames-only`.
+   Show them the frames in `stories/cafe-de-la-manana/frames/`.
 
-## Si el usuario pide un video
+## When the user asks for a video
 
-1. Personaje: usa uno de `characters/` o crea uno con `pipeline.py new-character` y rellena
-   `character.json` con rasgos **inventados**. Genera la lámina (`build-character <slug> --quick`) y
-   pide aprobación de la cara antes de seguir.
-2. Historia: `pipeline.py new-story` y rellena las 6 escenas siguiendo la sección 5 del README
-   (o la skill `.claude/skills/ltx-prompt-writer`). Frases en el idioma pedido, **~45 sílabas** por
-   escena de 10 s. Prompts visuales en inglés.
-3. `pipeline.py prompts <slug>` → revísalos tú.
-4. `pipeline.py render <slug> --frames-only` → **muestra los fotogramas al usuario y espera su
-   aprobación.** Compara cada fotograma con su `action` y `camera` (¿el objeto ya está en la mano?,
-   ¿el vehículo ya está ahí?, ¿"selfie" pero la cámara la sostiene otro?). Corrige y regenera con
+1. Character: use one from `characters/` or create one with `pipeline.py new-character` and fill
+   `character.json` with **invented** traits. Build the sheet (`build-character <slug> --quick`) and get
+   approval of the face before continuing.
+2. Story: `pipeline.py new-story` and fill the 6 scenes following README section 6 (or the
+   `.claude/skills/ltx-prompt-writer` skill). Dialogue in the requested language, **~45 syllables** per
+   10 s scene. Visual prompt fields in English.
+3. `pipeline.py prompts <slug>` → review them yourself.
+4. `pipeline.py render <slug> --frames-only` → **show the frames to the user and wait for approval.**
+   Compare each frame with its `action` and `camera` (is the object already in her hand? is the vehicle
+   already there? "selfie" but someone else holds the camera?). Fix and regenerate with
    `gen_scenes.py <slug> --scene N --force`.
-5. Solo con aprobación: `pipeline.py render <slug> --clips-only` (~7 min por clip en 6 GB; en
-   segundo plano).
-6. `pipeline.py qa <slug>` → si un clip inventa palabras o corta la frase, díselo al usuario
-   (alargar la frase o regenerar esa escena).
-7. `pipeline.py finish <slug> --no-sfx` → entrega `final/<slug>_final_fadeout.mp4`.
-8. `pipeline.py free` para liberar la VRAM al terminar.
+5. Only with approval: `pipeline.py render <slug> --clips-only` (~7 min per clip on 6 GB; background).
+6. `pipeline.py qa <slug>` → if a clip invents words or cuts the line, tell the user (lengthen the line
+   or regenerate that scene).
+7. `pipeline.py finish <slug> --no-sfx` → deliver `final/<slug>_final_fadeout.mp4`.
+8. `pipeline.py free` to release VRAM when done.
 
-## Reglas
+## Rules
 
-- **Nunca `pipeline.py all`** en una historia nueva: fotogramas aprobados primero.
-- **No edites `workflows/*.json` a mano.** El pipeline los parchea en memoria.
-- **No describas al personaje dentro de las escenas**: su ancla ya va en el prompt.
-- **Recortes de clips de Flow solo con `flow_post.py trim`** (un ffmpeg a secas congela la escena).
-- **Personas reales:** no generes la cara ni la voz de una persona real sin su consentimiento
-  explícito. Por defecto, personajes inventados.
-- **Secretos:** nunca subas a git tokens, `.env` ni credenciales (ya están en `.gitignore`).
-- **Descargas y gastos:** pide permiso antes de descargas grandes que no estén en el instalador y
-  antes de gastar créditos de servicios de pago (Google Flow).
-- Si algo no se pudo verificar, dilo. Un "no lo pude comprobar" vale más que un "listo" falso.
+- **Never `pipeline.py all`** on a new story: frames are approved first.
+- **Don't hand-edit `workflows/*.json`.** The pipeline patches them in memory.
+- **Don't describe the character inside scenes**: the anchor is already in the prompt.
+- **Trim Flow clips only with `flow_post.py trim`** (a plain ffmpeg trim freezes the scene).
+- **Real people:** don't generate a real person's face or voice without their explicit consent.
+  Default to invented characters.
+- **Secrets:** never commit tokens, `.env` or credentials (already in `.gitignore`).
+- **Downloads and spending:** ask before large downloads not covered by the installer and before
+  spending credits on paid services (Google Flow).
+- If something could not be verified, say so. "I couldn't check it" beats a false "done".
 
-## Referencia rápida
+## Quick reference
 
 ```
 python execution/pipeline.py check | list | free
@@ -88,8 +90,8 @@ python execution/pipeline.py render <slug> --frames-only | --clips-only [--force
 python execution/gen_scenes.py <slug> --scene N --force
 python execution/pipeline.py qa <slug> [--scene NN]
 python execution/pipeline.py finish <slug> [--no-sfx] [--mode cut|crossfade]
-python execution/flow_prompts.py <slug> --print      # alternativa Google Flow
-python execution/flow_post.py trim <slug> <NN> <segundos> | finish <slug>
+python execution/flow_prompts.py <slug> --print      # Google Flow alternative
+python execution/flow_post.py trim <slug> <NN> <seconds> | finish <slug>
 ```
 
-Detalle y casos borde: `directives/pipeline_video_consistente.md` y `directives/video_flow_omni.md`.
+Details and edge cases: `directives/pipeline_video_consistente.md` and `directives/video_flow_omni.md` (Spanish).

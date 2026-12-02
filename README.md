@@ -1,132 +1,178 @@
-# Video Auto IA — videos con un personaje consistente, en tu propio PC
+# Video Auto IA — consistent-character talking videos on your own GPU
 
-Guía completa para producir videos cortos (~1 minuto, 6 escenas de 10 s, formato vertical 9:16)
-protagonizados **siempre por el mismo personaje**, que **habla** con la voz y los labios
-sincronizados, usando modelos abiertos en tu propia GPU (ComfyUI + Z-Image Turbo + LTX-2.5).
+**English** · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Opcionalmente, puedes generar el movimiento y la voz en **Google Flow (Omni)** a partir de los
-fotogramas locales, si tienes créditos allí.
+Make short vertical videos (~1 minute, 6 scenes × 10 s, 9:16) that always star **the same
+character**, who **speaks** with lip-synced voice, using open models on your own GPU
+(ComfyUI + Z-Image Turbo + LTX-2.5). Optionally, animate the same local frames in
+**Google Flow (Omni)** if you have credits there.
 
-```
-character.json ─► [Z-Image Turbo] ─► tomas ─► Avatar Sheet (lámina del personaje)
-      │
-      └─ ancla de identidad ─┐
-                             ▼
-story.json ─► prompt (5 bloques) ─► [Z-Image] primer fotograma ─► [LTX-2.5 i2v] clip con audio
-                                          │  ▲                                   │
-                                     REVISAS AQUÍ                     6 clips ─► [ffmpeg] ─► video final
-```
+> **Using an AI agent (Claude Code, Codex, Gemini CLI, Cursor…)?** Open it in this folder and say
+> *"install what's needed to make videos"*. Its instructions are in [`AGENTS.md`](AGENTS.md)
+> (`CLAUDE.md` is the same file): it installs everything, checks the setup and walks you through
+> your first video.
 
-> **¿Usas un agente de IA (Claude Code, Codex, Gemini CLI, Cursor…)?** Ábrelo en esta carpeta y
-> dile: *"instala lo necesario para crear videos"*. Las instrucciones para el agente están en
-> [`AGENTS.md`](AGENTS.md) (y [`CLAUDE.md`](CLAUDE.md), que es la misma copia): instala todo,
-> verifica el entorno y te guía en tu primer video.
+> **The diagrams are zoomable.** They are Mermaid charts: on GitHub, hover over one and use the
+> **zoom / pan / fullscreen** buttons to follow the program logic.
 
 ---
 
-## Índice
+## Contents
 
-1. [Requisitos](#1-requisitos)
-2. [Instalación](#2-instalación)
-3. [Arrancar y verificar](#3-arrancar-y-verificar)
-4. [Tu primer video, paso a paso](#4-tu-primer-video-paso-a-paso)
-5. [Cómo escribir un buen `story.json`](#5-cómo-escribir-un-buen-storyjson)
-6. [Acabado: QA de audio, efectos, zoom](#6-acabado-qa-de-audio-efectos-zoom)
-7. [Alternativa: Google Flow (Omni)](#7-alternativa-google-flow-omni)
-8. [Reglas que ahorran horas de GPU](#8-reglas-que-ahorran-horas-de-gpu)
-9. [Problemas frecuentes](#9-problemas-frecuentes)
-10. [Estructura del repo](#10-estructura-del-repo)
+1. [How it works](#1-how-it-works)
+2. [Requirements](#2-requirements)
+3. [Installation](#3-installation)
+4. [Start and check](#4-start-and-check)
+5. [Your first video, step by step](#5-your-first-video-step-by-step)
+6. [Writing a good `story.json`](#6-writing-a-good-storyjson)
+7. [Finishing: audio QA, sound effects, zoom](#7-finishing-audio-qa-sound-effects-zoom)
+8. [Alternative: Google Flow (Omni)](#8-alternative-google-flow-omni)
+9. [Rules that save hours of GPU time](#9-rules-that-save-hours-of-gpu-time)
+10. [Troubleshooting](#10-troubleshooting)
+11. [Repository layout](#11-repository-layout)
 
 ---
 
-## 1. Requisitos
+## 1. How it works
 
-| Recurso | Mínimo probado | Notas |
+### 1.1 The whole pipeline
+
+```mermaid
+flowchart LR
+  subgraph C["1 · Character (once)"]
+    CJ["character.json<br/>traits + seed"] --> ZI["Z-Image Turbo<br/>fixed seed"]
+    ZI --> SH["reference shots"] --> AS["avatar_sheet.png"]
+  end
+  subgraph S["2 · Story"]
+    SJ["story.json<br/>6 scenes"] --> PB["prompt_ltx.py<br/>5-block prompt"]
+  end
+  CJ -. "identity anchor" .-> PB
+  PB --> FF["Z-Image<br/>first frame per scene"]
+  FF --> RV{"You review<br/>the 6 frames"}
+  RV -- "wrong" --> SJ
+  RV -- "approved" --> LTX["LTX-2.5 image-to-video<br/>10 s clip + voice"]
+  LTX --> QA{"qa_audio.py<br/>Whisper: right line?"}
+  QA -- "invented words" --> SJ
+  QA -- "ok" --> FIN["finish<br/>ffmpeg montage + fade"]
+  FIN --> OUT[("final_fadeout.mp4")]
+```
+
+**The character's face lives in the seed.** Each scene first gets a still frame (Z-Image, same
+seed + identity anchor), you approve it, and only then LTX-2.5 animates it with voice and sound.
+LTX animates what it receives: a good frame is 90 % of a good clip.
+
+### 1.2 How each scene prompt is built
+
+```mermaid
+flowchart TB
+  A["character.json → identity anchor<br/>face, hair, skin, body, signature details"] --> P
+  W["wardrobe key → outfit"] --> P
+  L["location + props<br/>recurring objects keep one description"] --> P
+  X["action + camera<br/>one camera move"] --> P
+  Y["lighting + atmosphere + style"] --> P
+  Z["Audio: language + exact line<br/>+ 'silent after the line' + sfx + music"] --> P
+  B["beats → timeline<br/>00:00-00:03 · 00:03-00:07 · 00:07-00:10"] --> P
+  P["final LTX prompt (English)"] --> G1["Z-Image: first frame<br/>(location, pose, framing)"]
+  P --> G2["LTX-2.5: the 10 s clip"]
+```
+
+### 1.3 Code map
+
+```mermaid
+flowchart LR
+  CLI["pipeline.py<br/>check · list · free<br/>new-character · build-character<br/>new-story · prompts<br/>render · qa · finish"]
+  CLI --> CH["character.py<br/>Character, anchor()"]
+  CLI --> ST["story.py<br/>Story, scenes, paths"]
+  CLI --> GC["gen_character.py<br/>reference shots"]
+  CLI --> AV["build_avatar_sheet.py<br/>sheet PNG"]
+  CLI --> GS["gen_scenes.py<br/>frames + clips"]
+  CLI --> QA["qa_audio.py<br/>Whisper check"]
+  CLI --> SX["stitch.py · sfx.py<br/>ffmpeg"]
+  GS --> PL["prompt_ltx.py<br/>build_prompt()"]
+  GC --> API
+  GS --> API["comfy_api.py<br/>UI JSON → API graph<br/>upload · run · free VRAM"]
+  API -- "HTTP :8188" --> COMFY[("ComfyUI<br/>workflows/*.json")]
+  PL --> CH
+  ST --> CH
+```
+
+---
+
+## 2. Requirements
+
+| Resource | Tested minimum | Notes |
 | --- | --- | --- |
-| GPU | NVIDIA con **6 GB de VRAM** (RTX 3050) | Más VRAM = más rápido. Sin NVIDIA, LTX-2.5 no es práctico |
-| RAM | 32 GB (recomendado 64 GB) | Los modelos que no caben en VRAM se descargan a RAM |
-| Disco | **~70 GB libres** | 61 GB de modelos + ComfyUI + tus videos |
-| SO | Windows 10/11, Linux o WSL2 | macOS solo sirve para la parte de imagen |
-| Software | Git, Python 3.10–3.13, ffmpeg | El instalador comprueba todo e instala ffmpeg en Windows |
-| Cuenta | [Hugging Face](https://huggingface.co) (gratis) | Los modelos de LTX-2.5 piden aceptar su licencia |
+| GPU | NVIDIA with **6 GB VRAM** (RTX 3050) | More VRAM = faster. Without NVIDIA, LTX-2.5 is not practical |
+| RAM | 32 GB (64 GB recommended) | Models that don't fit in VRAM are offloaded to RAM |
+| Disk | **~70 GB free** | 61 GB of models + ComfyUI + your videos |
+| OS | Windows 10/11, Linux or WSL2 | macOS only for the image part |
+| Software | Git, Python 3.10–3.13, ffmpeg | The installer checks everything (installs ffmpeg on Windows) |
+| Account | [Hugging Face](https://huggingface.co) (free) | LTX-2.5 models require accepting their license |
 
-**Tiempos medidos en una RTX 3050 de 6 GB** (576×1024, 24 fps):
-
-| Paso | Tiempo |
-| --- | --- |
-| Un fotograma (Z-Image) | ~1 min |
-| Un clip de 10 s (LTX-2.5) | ~7 min |
-| Video completo de 6 escenas | ~50 min |
-| Lámina del personaje (17 tomas) | ~12 min |
+**Measured on an RTX 3050 6 GB** (576×1024, 24 fps): one frame ~1 min · one 10 s clip ~7 min ·
+full 6-scene video ~50 min · character sheet (17 shots) ~12 min.
 
 ---
 
-## 2. Instalación
+## 3. Installation
 
-### 2.1 Clona el repo
+```mermaid
+flowchart TB
+  A["git clone"] --> B["accept LTX-2.5 license<br/>+ HF_TOKEN"]
+  B --> C["setup/install.ps1 · install.sh"]
+  C --> C1["check git · python · ffmpeg · GPU"]
+  C1 --> C2["clone ComfyUI<br/>+ PyTorch CUDA venv"]
+  C2 --> C3[".venv for the pipeline"]
+  C3 --> C4["download_models.py<br/>reads models from workflows/*.json"]
+  C4 --> D["start ComfyUI"] --> E["pipeline.py check ✔"]
+```
+
+### 3.1 Clone
 
 ```powershell
 git clone https://github.com/jhonsu01/video-auto-ia.git
 cd video-auto-ia
 ```
 
-### 2.2 Acepta la licencia de LTX-2.5 y crea un token
+### 3.2 LTX-2.5 license and token
 
-1. Entra en <https://huggingface.co/Lightricks/LTX-2.5> con tu cuenta y acepta la licencia.
-2. Crea un token de **lectura** en <https://huggingface.co/settings/tokens>.
-3. Ponlo en la terminal antes de instalar (no lo guardes en ningún archivo del repo):
+1. Sign in at <https://huggingface.co/Lightricks/LTX-2.5> and accept the license.
+2. Create a **read** token at <https://huggingface.co/settings/tokens>.
+3. Set it in your terminal before installing (never save it in a repo file):
 
 ```powershell
-$env:HF_TOKEN = "hf_tu_token"
+$env:HF_TOKEN = "hf_your_token"
 ```
 
 ```bash
-export HF_TOKEN=hf_tu_token
+export HF_TOKEN=hf_your_token
 ```
 
-### 2.3 Ejecuta el instalador
-
-**Windows (PowerShell):**
+### 3.3 Run the installer
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup\install.ps1
 ```
 
-**Linux / WSL / macOS:**
-
 ```bash
 bash setup/install.sh
 ```
 
-El instalador:
-
-1. Comprueba git, Python, ffmpeg y la GPU.
-2. Clona **ComfyUI** en `./ComfyUI` y le crea su entorno con PyTorch + CUDA.
-3. Crea el entorno ligero del pipeline en `./.venv` (`requirements.txt`).
-4. Lee de los workflows qué modelos hacen falta y los descarga en `ComfyUI/models/` (~61 GB).
-
-Opciones útiles:
-
-| Quiero… | Comando |
+| I want to… | Command |
 | --- | --- |
-| Usar un ComfyUI que ya tengo | `setup\install.ps1 -ComfyDir "D:\ComfyUI"` |
-| Instalar sin bajar modelos todavía | `setup\install.ps1 -SkipModels` |
-| Bajar solo los modelos más tarde | `.venv\Scripts\python setup\download_models.py --comfy .\ComfyUI` |
-| Solo la parte de imagen (24 GB) | `... download_models.py --comfy .\ComfyUI --only image` |
+| Use a ComfyUI I already have | `setup\install.ps1 -ComfyDir "D:\ComfyUI"` · `COMFY_DIR=/path bash setup/install.sh` |
+| Install without models for now | `-SkipModels` · `--skip-models` |
+| Download the models later | `.venv\Scripts\python setup\download_models.py --comfy .\ComfyUI` |
+| Image part only (24 GB) | `... download_models.py --comfy .\ComfyUI --only image` |
 
-Es **idempotente**: si algo falla (internet, token), corrige y vuelve a ejecutarlo; salta lo ya hecho
-y reanuda las descargas a medias.
-
-> **Modelos que se descargan** (se leen de `workflows/*.json`):
-> Z-Image Turbo (`z_image_turbo_bf16`, `qwen_3_4b`, `ae`) para las imágenes y LTX-2.5
-> (`ltx-2.5-22b-distilled int8`, `gemma4-12b`, VAEs de video y audio, upscaler ×2, `gemma4_e2b`)
-> para el video con audio.
+It is **idempotent**: if something fails (network, token), fix it and run it again — it skips what
+is done and resumes partial downloads.
 
 ---
 
-## 3. Arrancar y verificar
+## 4. Start and check
 
-Deja ComfyUI abierto en **otra terminal**:
+Keep ComfyUI running in **another terminal**:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup\start_comfyui.ps1
@@ -136,251 +182,196 @@ powershell -ExecutionPolicy Bypass -File setup\start_comfyui.ps1
 cd ComfyUI && .venv/bin/python main.py --port 8188
 ```
 
-Y en tu terminal de trabajo activa el entorno del pipeline:
+In your working terminal, activate the pipeline environment and check:
 
 ```powershell
 .venv\Scripts\Activate.ps1
-```
-
-```bash
-source .venv/bin/activate
-```
-
-Comprueba que todo responde:
-
-```powershell
 python execution/pipeline.py check
 ```
 
-Debe salir `[ok]` en ComfyUI, GPU, los dos workflows, ffmpeg y ffprobe. Si ComfyUI usa otro puerto:
-`$env:COMFY_URL = "http://127.0.0.1:8189"`.
+Everything should say `[ok]`. If ComfyUI uses another port: `$env:COMFY_URL = "http://127.0.0.1:8189"`.
 
 ---
 
-## 4. Tu primer video, paso a paso
+## 5. Your first video, step by step
 
-El repo trae un ejemplo listo: el personaje inventado **Lucía** (`characters/lucia/`) y la historia
-**Café de la mañana** (`stories/cafe-de-la-manana/`). Úsalos para la primera prueba y luego crea los
-tuyos.
+The repo ships an example: the invented character **Lucía** (`characters/lucia/`) and the story
+**Café de la mañana** (`stories/cafe-de-la-manana/`, dialogue in Spanish). Use them first, then
+create your own — dialogue can be in any language LTX-2.5 speaks.
 
-### Paso 1 — Crear el personaje
+**Step 1 — Character.** `python execution/pipeline.py new-character --name "Lucia"` creates
+`characters/<slug>/character.json`. What fixes the identity:
 
-```powershell
-python execution/pipeline.py new-character --name "Lucia"     # ya existe en el ejemplo
-```
-
-Edita `characters/<slug>/character.json`. Lo que fija la identidad:
-
-| Campo | Para qué |
+| Field | Purpose |
 | --- | --- |
-| `seed` | **La cara vive en la semilla.** Misma semilla + mismos rasgos = misma persona. Cambiarla = otra persona |
-| `identity`, `face`, `hair`, `skin`, `body` | Rasgos físicos en inglés, concretos |
-| `signature_details` | 2–3 **anclas** visibles: gafas, pecas, un arete. Escríbelas **por conteo** ("exactly one silver stud in each earlobe") |
-| `wardrobe` | Vestuarios por clave (`default`, `casual`, `work`…). Las escenas los eligen por nombre |
-| `negative_prompt`, `style` | Lo que nunca debe salir y el acabado fotográfico |
-| `audio.voice` | Cómo suena (LTX genera la voz a partir de esto) |
+| `seed` | **The face lives in the seed.** Same seed + same traits = same person |
+| `identity`, `face`, `hair`, `skin`, `body` | Concrete physical traits, in English |
+| `signature_details` | 2–3 visible **anchors** (glasses, freckles, an earring), written **by count** ("exactly one silver stud in each earlobe") |
+| `wardrobe` | Outfits by key (`default`, `casual`, `work`…); scenes pick them by name |
+| `negative_prompt`, `style` | What must never appear, and the photographic finish |
+| `audio.voice` | How the voice sounds (LTX generates it from this) |
 
-### Paso 2 — Generar la lámina del personaje
-
-```powershell
-python execution/pipeline.py build-character lucia --quick    # 7 tomas, ~5 min
-python execution/pipeline.py build-character lucia            # 17 tomas, ~12 min
-```
-
-Revisa `characters/lucia/avatar_sheet.png`. **Si la cara no te gusta, cambia la semilla o los rasgos
-ahora**: todo lo demás hereda esta cara.
-
-### Paso 3 — Escribir la historia
+**Step 2 — Character sheet.**
 
 ```powershell
-python execution/pipeline.py new-story --title "Mi historia" --character lucia --language es-CO
+python execution/pipeline.py build-character lucia --quick    # 7 shots, ~5 min
 ```
 
-Rellena las 6 escenas de `stories/mi-historia/story.json` (ver [sección 5](#5-cómo-escribir-un-buen-storyjson)).
-Si usas Claude Code, la skill incluida **`ltx-prompt-writer`** (`.claude/skills/`) lo escribe por ti a
-partir de una idea en español: *"Lucía prepara café y explica su truco en 6 escenas"*.
+Check `characters/lucia/avatar_sheet.png`. **If you don't like the face, change the seed or traits
+now** — everything else inherits it.
 
-### Paso 4 — Revisar los prompts (gratis, sin GPU)
+**Step 3 — Story.** `python execution/pipeline.py new-story --title "My story" --character lucia --language en-US`
+and fill the 6 scenes (see [section 6](#6-writing-a-good-storyjson)). In Claude Code, the bundled
+skill **`ltx-prompt-writer`** (`.claude/skills/`) writes it from a one-line idea.
+
+**Step 4 — Read the prompts (free, no GPU).** `python execution/pipeline.py prompts cafe-de-la-manana`
+
+**Step 5 — Frames only, then review.**
 
 ```powershell
-python execution/pipeline.py prompts cafe-de-la-manana
+python execution/pipeline.py render cafe-de-la-manana --frames-only     # ~1 min per scene
 ```
 
-Lee lo que se enviará al modelo. Corregir aquí cuesta segundos; corregir después cuesta minutos de GPU.
-
-### Paso 5 — Generar SOLO los fotogramas y revisarlos
-
-```powershell
-python execution/pipeline.py render cafe-de-la-manana --frames-only     # ~1 min por escena
-```
-
-Abre `stories/cafe-de-la-manana/frames/` y comprueba **cada** imagen contra su escena:
-
-- ¿Es la misma persona en las 6? ¿Lleva el vestuario correcto?
-- ¿La acción tiene sentido? Si la escena dice que "agarra la taza", la taza **no** puede estar ya en su mano.
-- ¿Los objetos recurrentes (`props`) son iguales entre escenas?
-
-Regenera las que fallen (corrige antes el `story.json` si el error es del texto):
+Open `stories/cafe-de-la-manana/frames/` and check **each** image against its scene: same person in
+all 6? right outfit? does the action make sense (if the scene says she "picks up the mug", the mug
+can't already be in her hand)? same recurring objects? Regenerate what fails:
 
 ```powershell
 python execution/gen_scenes.py cafe-de-la-manana --scene 3 --force
 ```
 
-### Paso 6 — Generar los clips (la parte lenta)
+**Step 6 — Clips (the slow part).** `python execution/pipeline.py render cafe-de-la-manana --clips-only`
+(~7 min per clip). If it stops, run it again: it skips what exists.
+
+**Step 7 — Audio check and montage.**
 
 ```powershell
-python execution/pipeline.py render cafe-de-la-manana --clips-only      # ~7 min por clip
-```
-
-Puedes dejarlo corriendo. Si se corta a mitad, relanza el mismo comando: salta lo que ya existe.
-
-### Paso 7 — Comprobar el audio y montar
-
-```powershell
-python execution/pipeline.py qa cafe-de-la-manana          # ¿dice cada clip su frase?
+python execution/pipeline.py qa cafe-de-la-manana
 python execution/pipeline.py finish cafe-de-la-manana --no-sfx
+python execution/pipeline.py free
 ```
 
-Resultado en `stories/cafe-de-la-manana/final/`:
-
-| Archivo | Qué es |
-| --- | --- |
-| `<slug>_final.mp4` | Montaje limpio |
-| `<slug>_final_fadeout.mp4` | + fundido a negro al final (**el que normalmente publicas**) |
-| `<slug>_final_sfx.mp4` | + efectos de sonido (si pones tus sonidos en `sfx/`) |
-
-Libera la GPU al terminar: `python execution/pipeline.py free`.
+Output in `stories/<slug>/final/`: `_final.mp4` (clean montage), `_final_fadeout.mp4` (+ fade to
+black — **usually the one you publish**), `_final_sfx.mp4` (+ sound effects, if you add them).
 
 ---
 
-## 5. Cómo escribir un buen `story.json`
+## 6. Writing a good `story.json`
 
-Cada escena tiene estos campos (en inglés, salvo la frase hablada):
-
-| Campo | Ejemplo | Consejo |
+| Field | Example | Tip |
 | --- | --- | --- |
-| `location` | `in a small sunny apartment kitchen in the morning` | Dónde está; se repite igual si es el mismo sitio |
-| `wardrobe` | `default` | Clave del `wardrobe` del personaje |
-| `first_frame` | `smiling at the camera with a mug in both hands` | La pose **inicial** (lo que verá el fotograma) |
-| `first_frame_framing` | `medium close-up at eye level` | Encuadre. Cuanto más grande la cara, mejor la boca |
-| `action` | `lifts the mug toward the camera and talks` | Lo que pasa durante los 10 s |
-| `camera` | `stays static in a medium close-up` | **Un solo** movimiento de cámara |
-| `lighting`, `atmosphere` | `warm golden morning sunlight from the left` | Igual en escenas del mismo lugar |
-| `dialogue.line` | `"Este es el café que me salva las mañanas…"` | **~45 sílabas** para 10 s (ver abajo) |
-| `beats` | 3 momentos de ~3 s | Ordenan la acción en el tiempo |
-| `props` | `["mug"]` | Claves de objetos definidos arriba en `props` |
-| `negative` | `text on screen, subtitles` | Lo que esta escena NO debe mostrar |
+| `location` | `in a small sunny apartment kitchen in the morning` | Repeat it verbatim for the same place |
+| `wardrobe` | `default` | A key of the character's `wardrobe` |
+| `first_frame` | `smiling at the camera with a mug in both hands` | The **starting** pose (what the frame shows) |
+| `first_frame_framing` | `medium close-up at eye level` | Bigger face in frame = better mouth |
+| `action` | `lifts the mug toward the camera and talks` | What happens during the 10 s |
+| `camera` | `stays static in a medium close-up` | **One** camera move only |
+| `lighting`, `atmosphere` | `warm golden morning sunlight from the left` | Same within a location |
+| `dialogue.line` | the exact spoken line | **~45 syllables** for 10 s |
+| `beats` | 3 moments of ~3 s | Orders the action in time |
+| `props` | `["mug"]` | Keys of objects defined in the story's `props` |
+| `negative` | `text on screen, subtitles` | What this scene must NOT show |
 
-Reglas que funcionan:
-
-- **No describas al personaje en la escena.** Su ancla ya va delante; repetirlo hace que el modelo
-  promedie dos descripciones y la cara derive.
-- **La frase debe llenar el clip** (~45 sílabas en 10 s). Si es corta, el modelo **inventa palabras**
-  al final. El prompt ya pide silencio tras la frase, pero la longitud es lo que lo garantiza.
-- **Objetos recurrentes con ancla propia** en `props`: si no, el taxi sale amarillo en una escena y
-  blanco en otra.
-- **Un objeto no cambia de manos dentro de un clip.** El intercambio va en el corte.
-- **Acciones entre dos espacios** (ventanilla, puerta): di dónde está el cuerpo, dónde la cámara y
-  qué los separa, y pon la lectura equivocada en `negative`.
-- **Contra un error repetido, cambia la composición**, no acumules negativos.
-- **Nunca pidas que un vehículo "se vaya"**: el modelo lo hace en reversa. El auto se queda; ella se aleja.
+- **Don't describe the character inside scenes.** The anchor already leads the prompt; repeating it
+  makes the model average two descriptions and the face drifts.
+- **The line must fill the clip** (~45 syllables in 10 s). If it is short, the model **invents
+  words** at the end.
+- **Recurring objects get their own anchor** in `props`, or the taxi is yellow in one scene and white
+  in the next.
+- **An object doesn't change hands within a clip.** The handover goes in the cut.
+- **Actions across two spaces** (car window, doorway): state where the body is, where the camera is
+  and what separates them, and put the wrong reading in `negative`.
+- **Against a repeated error, change the composition**; don't pile up negatives.
+- **Never ask a vehicle to "drive away"**: the model reverses it. The car stays; the person walks off.
 
 ---
 
-## 6. Acabado: QA de audio, efectos, zoom
+## 7. Finishing: audio QA, sound effects, zoom
 
-| Herramienta | Comando | Para qué |
+| Tool | Command | What for |
 | --- | --- | --- |
-| QA de audio | `python execution/qa_audio.py --story <slug>` | Transcribe con Whisper y compara con el guion: detecta frases cortadas o palabras inventadas |
-| Efectos de sonido | `python execution/sfx.py --catalogo` | Pon tus `.mp3` en `sfx/` (ver `sfx/README.md`) y decláralos en la escena (`sfx_clips`) |
-| Zoom de edición | `python execution/edit_zoom.py <slug>` | Acerca la cámara como efecto de edición sobre la toma buena (más limpio que generar primeros planos) |
-| Primer plano por recorte | `python execution/closeup_crop.py <slug> --scenes 02 04` | Recorta un primer plano 9:16 del clip ya generado |
-| Refinado de boca | `python execution/face_refine.py ...` | Avanzado: necesita nodos extra de ComfyUI (ver cabecera del script) |
+| Audio QA | `python execution/qa_audio.py --story <slug>` | Whisper transcription vs script: cut lines, invented words |
+| Sound effects | `python execution/sfx.py --catalogo` | Put your own `.mp3` in `sfx/` (see `sfx/README.md`) and declare them per scene (`sfx_clips`) |
+| Edit zoom | `python execution/edit_zoom.py <slug>` | Push-in as an editing effect on the good take |
+| Close-up by crop | `python execution/closeup_crop.py <slug> --scenes 02 04` | 9:16 close-up cropped from the generated clip |
+| Mouth refine | `python execution/face_refine.py ...` | Advanced: needs extra ComfyUI nodes (see the script header) |
 
 ---
 
-## 7. Alternativa: Google Flow (Omni)
+## 8. Alternative: Google Flow (Omni)
 
-Si tienes créditos en [Google Flow](https://labs.google/flow), puedes usar **los mismos fotogramas
-locales** y dejar que Omni genere el movimiento y la voz (más rápido, mejor audio; de pago):
-
-```powershell
-python execution/pipeline.py render <slug> --frames-only   # fotogramas locales
-python execution/flow_prompts.py <slug> --print            # prompts listos para Flow
-# ... generas en Flow (modo Fotogramas, 9:16) y guardas los clips como stories/<slug>/clips/scene_NN.mp4
-python execution/qa_audio.py --story <slug>
-python execution/flow_post.py finish <slug>                # monta, normaliza a -15,5 LUFS y detecta congelados
+```mermaid
+flowchart LR
+  F["pipeline.py render --frames-only<br/>local frames (free)"] --> R{"review"}
+  R --> P["flow_prompts.py --print<br/>prompts for Flow"]
+  P --> G["Google Flow · Omni<br/>Frames mode · 9:16 · 8-10 s"]
+  G --> D["save as clips/scene_NN.mp4"]
+  D --> Q["qa_audio.py"]
+  Q -- "repeats the line" --> T["flow_post.py trim"]
+  T --> Q
+  Q -- "ok" --> FN["flow_post.py finish<br/>montage · -15.5 LUFS · freeze check"]
 ```
 
-Procedimiento completo, costos medidos y fallos conocidos en
-[`directives/video_flow_omni.md`](directives/video_flow_omni.md). Dos cosas importantes:
-
-- Flow **rechaza fotogramas en traje de baño**: usa vestuarios cubiertos.
-- Para recortar un clip de Flow usa **siempre** `flow_post.py trim`; un recorte con ffmpeg a secas
-  deja la escena **congelada** en el montaje final.
+Same local frames, but Omni generates motion and voice (faster, better audio, paid credits). Full
+procedure, measured costs and known failures in [`directives/video_flow_omni.md`](directives/video_flow_omni.md).
+Flow **rejects swimwear frames** — use covered outfits. To trim a Flow clip always use
+`flow_post.py trim`: a plain ffmpeg trim **freezes** that scene in the final montage.
 
 ---
 
-## 8. Reglas que ahorran horas de GPU
+## 9. Rules that save hours of GPU time
 
-1. **Nunca `pipeline.py all` en una historia nueva.** Fotogramas primero, revisión, y solo después
-   clips. Cada defecto que se escapa cuesta ~7 min de GPU por escena.
-2. **La consistencia vive en el primer fotograma.** LTX anima lo que recibe: si la cara del
-   fotograma está mal, ningún prompt lo arregla.
-3. **Semilla fija ≠ cara idéntica garantizada.** Es consistencia "de redes sociales". Para
-   continuidad fuerte, entrena un LoRA del personaje con las tomas de la lámina.
-4. **576×1024 a 24 fps** es el equilibrio para 6 GB. Para ir más rápido: 448×832 en el `story.json`.
-   La resolución debe ser **múltiplo de 64**.
-5. **Lo que da detalle a la boca es el tamaño de la cara en el cuadro**, no la resolución total.
-   En escenas con mucho diálogo, encuadra más cerca.
-6. **Los JSON de `workflows/` no se editan a mano.** Son plantillas; el pipeline los parchea en memoria.
+1. **Never `pipeline.py all` on a new story.** Frames first, review, then clips.
+2. **Consistency lives in the first frame.** If the frame's face is wrong, no prompt fixes it.
+3. **Fixed seed ≠ guaranteed identical face.** It is "social-media" consistency; for strong
+   continuity, train a character LoRA from the sheet shots.
+4. **576×1024 at 24 fps** is the sweet spot for 6 GB (448×832 is faster). Resolution must be a
+   **multiple of 64**.
+5. **Mouth detail depends on face size in frame**, not on total resolution: frame tighter for dialogue.
+6. **Don't hand-edit `workflows/*.json`.** They are templates the pipeline patches in memory.
 
 ---
 
-## 9. Problemas frecuentes
+## 10. Troubleshooting
 
-| Síntoma | Causa | Solución |
+| Symptom | Cause | Fix |
 | --- | --- | --- |
-| `ComfyUI no responde` en `check` | No está arrancado o usa otro puerto | `setup\start_comfyui.ps1`; o `$env:COMFY_URL=...` |
-| `[TOKEN]` al bajar modelos | No aceptaste la licencia de LTX-2.5 o falta `HF_TOKEN` | Sección 2.2 y relanzar `download_models.py` |
-| `CUDA out of memory` / se cae a mitad | VRAM llena | Cierra otras apps de GPU, `pipeline.py free`, relanza (salta lo hecho) |
-| El clip inventa palabras tras la frase | Frase demasiado corta | Alarga la frase a ~45 sílabas; `qa` lo detecta |
-| La cara cambia entre escenas | Describiste al personaje en la escena o cambiaste la semilla | Quita rasgos físicos de la escena |
-| Una escena sale congelada en el final | Clip recortado con otra base de tiempo | `flow_post.py trim` para recortar |
-| Video sale a 448×832 pidiendo 480×864 | Resolución no múltiplo de 64 | Usa múltiplos de 64 |
-| `PatchedRandomNoise` no existe | Pusiste `noise_patches` en la ficha | Quítalo (requiere un nodo personalizado que este repo no incluye) |
+| `ComfyUI no responde` in `check` | Not running or another port | `setup\start_comfyui.ps1`, or set `COMFY_URL` |
+| `[TOKEN]` when downloading | LTX-2.5 license not accepted or no `HF_TOKEN` | Section 3.2, then rerun `download_models.py` |
+| `CUDA out of memory` / stops midway | VRAM full | Close other GPU apps, `pipeline.py free`, rerun (skips done work) |
+| Clip invents words after the line | Line too short | ~45 syllables; `qa` detects it |
+| Face changes between scenes | Character described in the scene, or seed changed | Remove physical traits from scenes |
+| A scene is frozen in the final | Clip trimmed with another time base | Use `flow_post.py trim` |
+| Video is 448×832 when asking 480×864 | Not a multiple of 64 | Use multiples of 64 |
+| `PatchedRandomNoise` missing | `noise_patches` in the character file | Remove it (needs a custom node not included) |
 
 ---
 
-## 10. Estructura del repo
+## 11. Repository layout
 
 ```
 video-auto-ia/
-├── AGENTS.md / CLAUDE.md     instrucciones para agentes de IA (instalar + operar)
-├── setup/
-│   ├── install.ps1 / .sh     instalador completo (ComfyUI + entornos + modelos)
-│   ├── start_comfyui.ps1     arranca ComfyUI en :8188
-│   └── download_models.py    descarga los modelos que piden los workflows
-├── workflows/                plantillas de ComfyUI (Z-Image y LTX-2.5) — no editar a mano
-├── execution/                scripts del pipeline (pipeline.py es la entrada)
-├── directives/               procedimientos detallados y casos borde
-├── characters/<slug>/        character.json (+ tomas y lámina generadas)
-├── stories/<slug>/           story.json (+ prompts, frames, clips, final generados)
-├── sfx/                      tus efectos de sonido (no incluidos)
-└── .claude/skills/           skill ltx-prompt-writer para escribir historias
+├── README*.md                guide in 9 languages
+├── AGENTS.md / CLAUDE.md     instructions for AI agents (install + operate)
+├── setup/                    install.ps1 · install.sh · start_comfyui.ps1 · download_models.py
+├── workflows/                ComfyUI templates (Z-Image, LTX-2.5) — don't edit by hand
+├── execution/                pipeline scripts (entry point: pipeline.py)
+├── directives/               detailed procedures and edge cases (Spanish)
+├── characters/<slug>/        character.json (+ generated shots and sheet)
+├── stories/<slug>/           story.json (+ generated prompts, frames, clips, final)
+├── sfx/                      your sound effects (not included)
+└── .claude/skills/           ltx-prompt-writer skill for writing stories
 ```
 
-Lo generado (tomas, fotogramas, clips, finales, modelos, ComfyUI) **no** se sube a git: está en
-`.gitignore`.
+Generated files (shots, frames, clips, finals, models, ComfyUI) are git-ignored. Code comments and
+`directives/` are in Spanish; script messages too.
 
----
+## Responsible use
 
-## Uso responsable
+Use **invented** characters. Don't generate the face or voice of real people without their consent.
+Respect the licenses of the models (Z-Image, LTX-2.5, Gemma) and of any sounds you add. Label
+AI-generated content where platforms require it.
 
-- Usa personajes **inventados**. No generes la imagen ni la voz de personas reales sin su permiso.
-- Respeta las licencias de los modelos (Z-Image, LTX-2.5, Gemma) y de los sonidos que añadas.
-- Si publicas, indica que el contenido está generado con IA cuando la plataforma lo pida.
+## License
 
-## Licencia
-
-Código bajo [MIT](LICENSE). Los modelos y ComfyUI tienen sus propias licencias.
+Code under [MIT](LICENSE). The models and ComfyUI have their own licenses.
