@@ -34,11 +34,11 @@
 
 |  | Локально (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
 | --- | --- | --- |
-| **Видео** | [Смотреть на YouTube](https://youtube.com/shorts/5-SMrynxOa0) | [Смотреть на YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
+| **Видео** | [Смотреть на YouTube](https://youtube.com/shorts/hplyGfCUJx0) | [Смотреть на YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
 | **Стоимость** | 0 (ваша видеокарта и электричество) | 144 кредита Flow (6 × 8 с) |
 | **Время генерации** | 47 мин клипов (+ 7 мин кадров) | ~2 мин клипов (+ 7 мин кадров) |
 | **Результат** | 60 с · 576×1024 · 6 × 10 с | 48 с · 720×1280 · 6 × 8 с |
-| **Речь (проверка Whisper)** | совпадение 93–100 %; фраза заканчивается на 3,8–5,3 с из 10 | совпадение 93–100 %; фраза занимает 5,7–7,3 с из 8 |
+| **Речь (проверка Whisper)** | совпадение 93–100 %; фраза занимает 5,7–8,2 с из 10 | совпадение 93–100 %; фраза занимает 5,7–7,3 с из 8 |
 | **Приватность / ограничения** | Всё остаётся на вашем ПК | В облаке; отклоняет кадры в купальниках |
 | **Руководство** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
 

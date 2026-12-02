@@ -35,11 +35,11 @@
 
 |  | ローカル（ComfyUI + LTX-2.5） | Google Flow（Omni 1.2 Flash） |
 | --- | --- | --- |
-| **動画** | [YouTube で見る](https://youtube.com/shorts/5-SMrynxOa0) | [YouTube で見る](https://youtube.com/shorts/HnWc9gOaj90) |
+| **動画** | [YouTube で見る](https://youtube.com/shorts/hplyGfCUJx0) | [YouTube で見る](https://youtube.com/shorts/HnWc9gOaj90) |
 | **費用** | 0（自分の GPU と電気代） | Flow クレジット 144（6 × 8 秒） |
 | **生成時間** | クリップ 47 分（+ フレーム 7 分） | クリップ 約 2 分（+ フレーム 7 分） |
 | **出力** | 60 秒 · 576×1024 · 6 × 10 秒 | 48 秒 · 720×1280 · 6 × 8 秒 |
-| **音声（Whisper チェック）** | 一致率 93–100%。10 秒中 3.8–5.3 秒でセリフが終わる | 一致率 93–100%。8 秒中 5.7–7.3 秒をセリフが埋める |
+| **音声（Whisper チェック）** | 一致率 93–100%。10 秒中 5.7–8.2 秒をセリフが埋める | 一致率 93–100%。8 秒中 5.7–7.3 秒をセリフが埋める |
 | **プライバシー / 制限** | すべて自分の PC 内 | クラウド。水着の画像は拒否される |
 | **ガイド** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
 

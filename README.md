@@ -35,11 +35,11 @@ Same character, same story, same 6 local first frames. Only the animation engine
 
 |  | Local (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
 | --- | --- | --- |
-| **Video** | [Watch on YouTube](https://youtube.com/shorts/5-SMrynxOa0) | [Watch on YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
+| **Video** | [Watch on YouTube](https://youtube.com/shorts/hplyGfCUJx0) | [Watch on YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
 | **Cost** | 0 (your GPU and electricity) | 144 Flow credits (6 × 8 s) |
 | **Generation time** | 47 min of clips (+ 7 min of frames) | ~2 min of clips (+ 7 min of frames) |
 | **Output** | 60 s · 576×1024 · 6 × 10 s | 48 s · 720×1280 · 6 × 8 s |
-| **Speech (Whisper QA)** | 93–100 % match; lines end at 3.8–5.3 s of 10 s | 93–100 % match; lines fill 5.7–7.3 s of 8 s |
+| **Speech (Whisper QA)** | 93–100 % match; lines fill 5.7–8.2 s of 10 s | 93–100 % match; lines fill 5.7–7.3 s of 8 s |
 | **Privacy / limits** | Everything stays on your PC | Cloud; rejects swimwear frames |
 | **Guide** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
 

@@ -34,11 +34,11 @@
 
 |  | 로컬 (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
 | --- | --- | --- |
-| **영상** | [YouTube에서 보기](https://youtube.com/shorts/5-SMrynxOa0) | [YouTube에서 보기](https://youtube.com/shorts/HnWc9gOaj90) |
+| **영상** | [YouTube에서 보기](https://youtube.com/shorts/hplyGfCUJx0) | [YouTube에서 보기](https://youtube.com/shorts/HnWc9gOaj90) |
 | **비용** | 0 (내 GPU와 전기료) | Flow 크레딧 144 (6 × 8초) |
 | **생성 시간** | 클립 47분 (+ 프레임 7분) | 클립 약 2분 (+ 프레임 7분) |
 | **결과물** | 60초 · 576×1024 · 6 × 10초 | 48초 · 720×1280 · 6 × 8초 |
-| **음성 (Whisper 점검)** | 일치율 93–100%. 10초 중 3.8–5.3초에 대사가 끝남 | 일치율 93–100%. 8초 중 5.7–7.3초를 대사가 채움 |
+| **음성 (Whisper 점검)** | 일치율 93–100%. 10초 중 5.7–8.2초를 대사가 채움 | 일치율 93–100%. 8초 중 5.7–7.3초를 대사가 채움 |
 | **개인정보 / 제한** | 모두 내 PC에 남음 | 클라우드. 수영복 이미지는 거부 |
 | **가이드** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
 

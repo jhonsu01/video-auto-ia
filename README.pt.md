@@ -34,11 +34,11 @@ Mesmo personagem, mesma história e os mesmos 6 primeiros quadros locais. Só mu
 
 |  | Local (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
 | --- | --- | --- |
-| **Vídeo** | [Ver no YouTube](https://youtube.com/shorts/5-SMrynxOa0) | [Ver no YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
+| **Vídeo** | [Ver no YouTube](https://youtube.com/shorts/hplyGfCUJx0) | [Ver no YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
 | **Custo** | 0 (sua GPU e a energia) | 144 créditos do Flow (6 × 8 s) |
 | **Tempo de geração** | 47 min de clipes (+ 7 min de quadros) | ~2 min de clipes (+ 7 min de quadros) |
 | **Resultado** | 60 s · 576×1024 · 6 × 10 s | 48 s · 720×1280 · 6 × 8 s |
-| **Voz (QA com Whisper)** | 93–100 % de acerto; a frase termina entre 3,8 e 5,3 s de 10 | 93–100 % de acerto; a frase preenche 5,7–7,3 s de 8 |
+| **Voz (QA com Whisper)** | 93–100 % de acerto; a frase preenche 5,7–8,2 s de 10 | 93–100 % de acerto; a frase preenche 5,7–7,3 s de 8 |
 | **Privacidade / limites** | Tudo fica no seu PC | Na nuvem; rejeita quadros em traje de banho |
 | **Guia** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
 

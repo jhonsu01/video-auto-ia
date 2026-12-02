@@ -34,11 +34,11 @@ Mismo personaje, misma historia y los mismos 6 primeros fotogramas locales. Solo
 
 |  | Local (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
 | --- | --- | --- |
-| **Video** | [Ver en YouTube](https://youtube.com/shorts/5-SMrynxOa0) | [Ver en YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
+| **Video** | [Ver en YouTube](https://youtube.com/shorts/hplyGfCUJx0) | [Ver en YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
 | **Costo** | 0 (tu GPU y la luz) | 144 créditos de Flow (6 × 8 s) |
 | **Tiempo de generación** | 47 min de clips (+ 7 min de fotogramas) | ~2 min de clips (+ 7 min de fotogramas) |
 | **Resultado** | 60 s · 576×1024 · 6 × 10 s | 48 s · 720×1280 · 6 × 8 s |
-| **Voz (QA con Whisper)** | 93–100 % de coincidencia; la frase acaba entre 3,8 y 5,3 s de 10 | 93–100 % de coincidencia; la frase llena 5,7–7,3 s de 8 |
+| **Voz (QA con Whisper)** | 93–100 % de coincidencia; la frase llena 5,7–8,2 s de 10 | 93–100 % de coincidencia; la frase llena 5,7–7,3 s de 8 |
 | **Privacidad / límites** | Todo queda en tu PC | En la nube; rechaza fotogramas en traje de baño |
 | **Guía** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
 
