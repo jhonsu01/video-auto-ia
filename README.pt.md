@@ -14,6 +14,19 @@ personagem**, que **fala** com voz e lábios sincronizados, usando modelos abert
 > **Os diagramas têm zoom.** São gráficos Mermaid: no GitHub, passe o mouse por cima e use os botões de
 > **zoom / mover / tela cheia** para acompanhar a lógica do programa.
 
+
+## Resultado de exemplo
+
+O exemplo incluído, gerado com este repositório numa RTX 3050 (6 GB): a folha da **Lucía** (7 fotos, 10 min) e os 6 primeiros quadros de **Café de la mañana** (7 min), com o mesmo rosto em todas as cenas.
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="Os 6 primeiros quadros" width="100%"></p>
+
+<details><summary>Folha do personagem</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="Folha do personagem" width="600"></p>
+
+</details>
+
 ---
 
 ## Sumário

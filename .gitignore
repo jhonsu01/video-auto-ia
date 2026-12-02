@@ -28,3 +28,6 @@ stories/*/*
 # Efectos de sonido: pon los tuyos, no se suben
 sfx/*
 !sfx/README.md
+
+# Registros temporales
+.tmp_*

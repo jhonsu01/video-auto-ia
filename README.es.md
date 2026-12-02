@@ -14,6 +14,19 @@ fotogramas locales en **Google Flow (Omni)**.
 > **Los diagramas se pueden acercar y alejar.** Son gráficos Mermaid: en GitHub pasa el ratón por
 > encima y usa los botones de **zoom / desplazar / pantalla completa** para seguir la lógica del programa.
 
+
+## Resultado de ejemplo
+
+El ejemplo incluido, generado con este repo en una RTX 3050 (6 GB): la lámina de **Lucía** (7 tomas, 10 min) y los 6 primeros fotogramas de **Café de la mañana** (7 min), con la misma cara en todas las escenas.
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="Los 6 primeros fotogramas" width="100%"></p>
+
+<details><summary>Lámina del personaje</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="Lámina del personaje" width="600"></p>
+
+</details>
+
 ---
 
 ## Índice

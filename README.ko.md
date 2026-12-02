@@ -14,6 +14,19 @@
 > **다이어그램은 확대·축소할 수 있습니다.** Mermaid 차트이므로 GitHub에서 마우스를 올리고
 > **확대 / 이동 / 전체 화면** 버튼으로 프로그램의 흐름을 따라가 보세요.
 
+
+## 결과 예시
+
+포함된 예제를 이 저장소로 RTX 3050(6 GB)에서 생성한 결과입니다. **Lucía**의 캐릭터 시트(7장, 10분)와 **Café de la mañana**의 첫 프레임 6장(7분)이며, 모든 장면에서 같은 얼굴입니다.
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="첫 프레임 6장" width="100%"></p>
+
+<details><summary>캐릭터 시트</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="캐릭터 시트" width="600"></p>
+
+</details>
+
 ---
 
 ## 목차

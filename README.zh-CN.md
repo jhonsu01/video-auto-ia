@@ -13,6 +13,19 @@
 > **图表可以缩放。** 这些是 Mermaid 图：在 GitHub 上把鼠标移到图上，使用 **缩放 / 平移 / 全屏**
 > 按钮来查看程序逻辑。
 
+
+## 示例效果
+
+自带示例，使用本仓库在 RTX 3050（6 GB）上生成：**Lucía** 的角色设定图（7 张，10 分钟）和 **Café de la mañana** 的 6 张首帧（7 分钟），每个场景都是同一张脸。
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="6 张首帧" width="100%"></p>
+
+<details><summary>角色设定图</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="角色设定图" width="600"></p>
+
+</details>
+
 ---
 
 ## 目录

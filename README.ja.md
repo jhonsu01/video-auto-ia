@@ -15,6 +15,19 @@
 > **図はズームできます。** Mermaid の図なので、GitHub 上でマウスを重ね、**ズーム / 移動 / 全画面**
 > ボタンでプログラムの流れを追えます。
 
+
+## 出力例
+
+同梱の例を、このリポジトリで RTX 3050（6 GB）上で生成したものです。**Lucía** のキャラクターシート（7 枚、10 分）と **Café de la mañana** の最初のフレーム 6 枚（7 分）。どのシーンも同じ顔です。
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="最初のフレーム 6 枚" width="100%"></p>
+
+<details><summary>キャラクターシート</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="キャラクターシート" width="600"></p>
+
+</details>
+
 ---
 
 ## 目次

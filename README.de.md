@@ -15,6 +15,19 @@ eigenen GPU (ComfyUI + Z-Image Turbo + LTX-2.5). Mit Guthaben kannst du dieselbe
 > **Die Diagramme sind zoombar.** Es sind Mermaid-Diagramme: Fahre auf GitHub mit der Maus darüber und
 > nutze die Schaltflächen **Zoom / Verschieben / Vollbild**, um der Programmlogik zu folgen.
 
+
+## Beispielergebnis
+
+Das mitgelieferte Beispiel, mit diesem Repository auf einer RTX 3050 (6 GB) erzeugt: der Figurenbogen von **Lucía** (7 Bilder, 10 min) und die 6 Startbilder von **Café de la mañana** (7 min), mit demselben Gesicht in jeder Szene.
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="Die 6 Startbilder" width="100%"></p>
+
+<details><summary>Figurenbogen</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="Figurenbogen" width="600"></p>
+
+</details>
+
 ---
 
 ## Inhalt

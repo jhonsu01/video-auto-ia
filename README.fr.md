@@ -15,6 +15,19 @@ les mêmes images locales dans **Google Flow (Omni)**.
 > **Les diagrammes sont zoomables.** Ce sont des graphiques Mermaid : sur GitHub, survolez-les et
 > utilisez les boutons **zoom / déplacer / plein écran** pour suivre la logique du programme.
 
+
+## Exemple de résultat
+
+L'exemple fourni, généré avec ce dépôt sur une RTX 3050 (6 Go) : la planche de **Lucía** (7 images, 10 min) et les 6 premières images de **Café de la mañana** (7 min), avec le même visage dans chaque scène.
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="Les 6 premières images" width="100%"></p>
+
+<details><summary>Planche du personnage</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="Planche du personnage" width="600"></p>
+
+</details>
+
 ---
 
 ## Sommaire

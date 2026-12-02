@@ -15,6 +15,19 @@ character**, who **speaks** with lip-synced voice, using open models on your own
 > **The diagrams are zoomable.** They are Mermaid charts: on GitHub, hover over one and use the
 > **zoom / pan / fullscreen** buttons to follow the program logic.
 
+
+## Example result
+
+The bundled example, generated with this repo on an RTX 3050 (6 GB): the character sheet of **Lucía** (7 shots, 10 min) and the 6 first frames of **Café de la mañana** (7 min), same face in every scene.
+
+<p align="center"><img src="docs/img/cafe_frames.jpg" alt="The 6 first frames" width="100%"></p>
+
+<details><summary>Character sheet</summary>
+
+<p align="center"><img src="docs/img/lucia_avatar_sheet.jpg" alt="Character sheet" width="600"></p>
+
+</details>
+
 ---
 
 ## Contents
