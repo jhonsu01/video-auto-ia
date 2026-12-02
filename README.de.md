@@ -28,6 +28,23 @@ Das mitgelieferte Beispiel, mit diesem Repository auf einer RTX 3050 (6 GB) erze
 
 </details>
 
+
+## Vergleich: LTX-2.5 lokal vs. Google Flow
+
+Dieselbe Figur, dieselbe Geschichte und dieselben 6 lokalen Startbilder. Nur die Animations-Engine ist anders.
+
+|  | Lokal (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
+| --- | --- | --- |
+| **Video** | [Auf YouTube ansehen](https://youtube.com/shorts/5-SMrynxOa0) | [Auf YouTube ansehen](https://youtube.com/shorts/HnWc9gOaj90) |
+| **Kosten** | 0 (deine GPU und Strom) | 144 Flow-Credits (6 × 8 s) |
+| **Generierungszeit** | 47 min Clips (+ 7 min Bilder) | ~2 min Clips (+ 7 min Bilder) |
+| **Ergebnis** | 60 s · 576×1024 · 6 × 10 s | 48 s · 720×1280 · 6 × 8 s |
+| **Sprache (Whisper-QA)** | 93–100 % Übereinstimmung; Satz endet bei 3,8–5,3 s von 10 | 93–100 % Übereinstimmung; Satz füllt 5,7–7,3 s von 8 |
+| **Datenschutz / Grenzen** | Alles bleibt auf deinem PC | Cloud; lehnt Bilder in Badekleidung ab |
+| **Anleitung** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
+
+Beide Videos tragen ein bewegliches Wasserzeichen aus `execution/watermark.py` (`--text "@dein_name"`): Es springt alle 3 s mit Überblendung an eine zufällige Stelle und lässt sich nicht wegschneiden.
+
 ---
 
 ## Inhalt

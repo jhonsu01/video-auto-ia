@@ -27,6 +27,23 @@ El ejemplo incluido, generado con este repo en una RTX 3050 (6 GB): la lámina d
 
 </details>
 
+
+## Comparación: LTX-2.5 local vs Google Flow
+
+Mismo personaje, misma historia y los mismos 6 primeros fotogramas locales. Solo cambia el motor que los anima.
+
+|  | Local (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
+| --- | --- | --- |
+| **Video** | [Ver en YouTube](https://youtube.com/shorts/5-SMrynxOa0) | [Ver en YouTube](https://youtube.com/shorts/HnWc9gOaj90) |
+| **Costo** | 0 (tu GPU y la luz) | 144 créditos de Flow (6 × 8 s) |
+| **Tiempo de generación** | 47 min de clips (+ 7 min de fotogramas) | ~2 min de clips (+ 7 min de fotogramas) |
+| **Resultado** | 60 s · 576×1024 · 6 × 10 s | 48 s · 720×1280 · 6 × 8 s |
+| **Voz (QA con Whisper)** | 93–100 % de coincidencia; la frase acaba entre 3,8 y 5,3 s de 10 | 93–100 % de coincidencia; la frase llena 5,7–7,3 s de 8 |
+| **Privacidad / límites** | Todo queda en tu PC | En la nube; rechaza fotogramas en traje de baño |
+| **Guía** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
+
+Los dos videos llevan una marca de agua móvil hecha con `execution/watermark.py` (`--text "@tu_usuario"`): salta a una posición aleatoria cada 3 s con un fundido, así que no se puede recortar.
+
 ---
 
 ## Índice

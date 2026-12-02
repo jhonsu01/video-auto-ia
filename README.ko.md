@@ -27,6 +27,23 @@
 
 </details>
 
+
+## 비교: 로컬 LTX-2.5 vs Google Flow
+
+같은 캐릭터, 같은 스토리, 같은 로컬 첫 프레임 6장. 애니메이션 엔진만 다릅니다.
+
+|  | 로컬 (ComfyUI + LTX-2.5) | Google Flow (Omni 1.2 Flash) |
+| --- | --- | --- |
+| **영상** | [YouTube에서 보기](https://youtube.com/shorts/5-SMrynxOa0) | [YouTube에서 보기](https://youtube.com/shorts/HnWc9gOaj90) |
+| **비용** | 0 (내 GPU와 전기료) | Flow 크레딧 144 (6 × 8초) |
+| **생성 시간** | 클립 47분 (+ 프레임 7분) | 클립 약 2분 (+ 프레임 7분) |
+| **결과물** | 60초 · 576×1024 · 6 × 10초 | 48초 · 720×1280 · 6 × 8초 |
+| **음성 (Whisper 점검)** | 일치율 93–100%. 10초 중 3.8–5.3초에 대사가 끝남 | 일치율 93–100%. 8초 중 5.7–7.3초를 대사가 채움 |
+| **개인정보 / 제한** | 모두 내 PC에 남음 | 클라우드. 수영복 이미지는 거부 |
+| **가이드** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
+
+두 영상 모두 `execution/watermark.py`(`--text "@내_아이디"`)로 넣은 움직이는 워터마크가 있습니다. 3초마다 페이드와 함께 무작위 위치로 옮겨 가서 잘라낼 수 없습니다.
+
 ---
 
 ## 목차

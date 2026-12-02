@@ -26,6 +26,23 @@
 
 </details>
 
+
+## 对比：本地 LTX-2.5 与 Google Flow
+
+同一个角色、同一个故事、同样的 6 张本地首帧，只有动画引擎不同。
+
+|  | 本地（ComfyUI + LTX-2.5） | Google Flow（Omni 1.2 Flash） |
+| --- | --- | --- |
+| **视频** | [在 YouTube 观看](https://youtube.com/shorts/5-SMrynxOa0) | [在 YouTube 观看](https://youtube.com/shorts/HnWc9gOaj90) |
+| **费用** | 0（你的显卡和电费） | 144 个 Flow 额度（6 × 8 秒） |
+| **生成时间** | 片段 47 分钟（+ 首帧 7 分钟） | 片段约 2 分钟（+ 首帧 7 分钟） |
+| **成片** | 60 秒 · 576×1024 · 6 × 10 秒 | 48 秒 · 720×1280 · 6 × 8 秒 |
+| **语音（Whisper 检查）** | 匹配 93–100%；台词在 10 秒中的 3.8–5.3 秒结束 | 匹配 93–100%；台词占满 8 秒中的 5.7–7.3 秒 |
+| **隐私 / 限制** | 全部留在你的电脑上 | 云端；拒绝泳装画面 |
+| **指南** | [directives/pipeline_video_consistente.md](directives/pipeline_video_consistente.md) | [directives/video_flow_omni.md](directives/video_flow_omni.md) |
+
+两个视频都带有用 `execution/watermark.py`（`--text "@你的账号"`）添加的移动水印：每 3 秒随机换一个位置并淡入淡出，无法被裁掉。
+
 ---
 
 ## 目录

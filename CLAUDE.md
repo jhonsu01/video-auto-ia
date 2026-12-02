@@ -92,6 +92,7 @@ python execution/pipeline.py qa <slug> [--scene NN]
 python execution/pipeline.py finish <slug> [--no-sfx] [--mode cut|crossfade]
 python execution/flow_prompts.py <slug> --print      # Google Flow alternative
 python execution/flow_post.py trim <slug> <NN> <seconds> | finish <slug>
+python execution/watermark.py <video.mp4> --text "@user"   # moving watermark (random spot every 3 s)
 ```
 
 Details and edge cases: `directives/pipeline_video_consistente.md` and `directives/video_flow_omni.md` (Spanish).
